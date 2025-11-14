@@ -5,4 +5,6 @@ package com.azadevs.cryptocurrencyinfoapp.common
 * 13/11/25
 */
 object Constants {
+
+    const val BASE_URL = "https://api.coinpaprika.com/v1/"
 }
