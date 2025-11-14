@@ -1,1 +1,26 @@
-/build
+# Gradle
+.gradle/
+build/
+*/build/
+
+# Local configuration files
+.idea/
+*.iml
+local.properties
+
+# Android Studio
+captures/
+.externalNativeBuild/
+
+# Kotlin
+*.kotlin_module
+
+# Jetpack Compose
+*.bin
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
