@@ -27,7 +27,7 @@ fun TeamItem(
     ) {
         Text(
             text = teamMember.name,
-            style = MaterialTheme.typography.headlineMedium
+            style = MaterialTheme.typography.bodyLarge
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(

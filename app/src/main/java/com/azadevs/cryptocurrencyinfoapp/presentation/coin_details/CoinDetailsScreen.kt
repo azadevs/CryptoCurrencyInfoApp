@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
@@ -23,7 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.navigation.NavController
 import com.azadevs.cryptocurrencyinfoapp.presentation.coin_details.components.CoinTag
 import com.azadevs.cryptocurrencyinfoapp.presentation.coin_details.components.TeamItem
 import com.azadevs.cryptocurrencyinfoapp.presentation.coin_details.viewmodel.CoinDetailsViewModel
@@ -34,14 +34,15 @@ import com.azadevs.cryptocurrencyinfoapp.presentation.coin_details.viewmodel.Coi
  */
 @Composable
 fun CoinDetailsScreen(
-    viewModel: CoinDetailsViewModel = hiltViewModel(),
-    navController: NavController
+    viewModel: CoinDetailsViewModel = hiltViewModel()
 ) {
 
     val state = viewModel.state.collectAsState().value
 
     Box(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier
+            .fillMaxSize()
+            .systemBarsPadding()
     ) {
         state.coin?.let { coin ->
             LazyColumn(
@@ -54,16 +55,15 @@ fun CoinDetailsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "${coin.rank}.${coin.name} (${coin.symbol})",
-                            style = MaterialTheme.typography.headlineMedium,
-                            modifier = Modifier.weight(8f)
+                            text = "${coin.name} (${coin.symbol})",
+                            style = MaterialTheme.typography.headlineSmall,
+                            modifier = Modifier.weight(1f)
                         )
                         Text(
                             text = if (coin.isActive) "active" else "inactive",
                             color = if (coin.isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                             style = MaterialTheme.typography.bodyMedium,
                             textAlign = TextAlign.End,
-                            modifier = Modifier.weight(2f)
                         )
                     }
                     Spacer(Modifier.height(16.dp))
@@ -82,7 +82,10 @@ fun CoinDetailsScreen(
                     Spacer(Modifier.height(16.dp))
                     FlowRow(
                         maxItemsInEachRow = 5,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         coin.tags.forEach { tag ->
                             CoinTag(tag = tag)
@@ -95,7 +98,7 @@ fun CoinDetailsScreen(
                         text = "Team members",
                         style = MaterialTheme.typography.headlineSmall
                     )
-                    Spacer(Modifier.height(16.dp))
+                    Spacer(Modifier.height(10.dp))
                 }
                 items(
                     coin.team,

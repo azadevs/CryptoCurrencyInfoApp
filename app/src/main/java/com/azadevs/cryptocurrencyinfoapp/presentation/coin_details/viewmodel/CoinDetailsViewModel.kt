@@ -1,5 +1,6 @@
 package com.azadevs.cryptocurrencyinfoapp.presentation.coin_details.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -29,6 +30,7 @@ class CoinDetailsViewModel @Inject constructor(
     init {
         savedStateHandle.get<String>(Constants.PARAM_COIN_ID)?.let {
             getCoinById(it)
+            Log.d("CoinDetailsViewModel", ": $it")
         }
     }
 
