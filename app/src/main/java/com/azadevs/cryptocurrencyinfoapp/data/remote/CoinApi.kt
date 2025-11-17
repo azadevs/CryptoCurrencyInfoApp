@@ -12,7 +12,7 @@ import retrofit2.http.Path
 interface CoinApi {
 
     @GET("/v1/coins/")
-    fun getCoins(): List<CoinResponse>
+    suspend fun getCoins(): List<CoinResponse>
 
     @GET("/v1/coins/{coinId}/")
     suspend fun getCoinById(@Path("coinId") coinId: String): CoinDetailsResponse
