@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">CryptoCurrencyInfoApp</string>
+    <string name="text_clear">Clear</string>
 </resources>

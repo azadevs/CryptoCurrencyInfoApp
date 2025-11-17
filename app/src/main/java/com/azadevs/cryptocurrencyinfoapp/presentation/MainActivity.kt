@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
                                 CoinsScreen(navController)
                             }
                             composable<CoinDetailsScreenRoute> {
-                                CoinDetailsScreen(navController = navController)
+                                CoinDetailsScreen()
                             }
                         }
                     }
